@@ -126,7 +126,7 @@ The possible values for `Category` are given in the table below:
 | `A` | `Accented_Glyph` | Glyph with one or several accents | Left overflow | Right overflow | Yes |
 | `C` | `Composite_Glyph` | Sequence of one or several glyph | Copy anchors | y-offset | Yes |
 | `P` | `Proportional_Digit_Glyph` | Digit with a kerning matching the shape of the glyph (`pnum`) | Size | Digit value | No |
-| `T` | `Accented_Glyph_Glyph` | Digit with a fixed width (`tnum`) | Size | - | No
+| `T` | `Tabular_Digit_Glyph` | Digit with a fixed width (`tnum`) | Size | - | No
 | `O` | `Circled_Number_Glyph` | Number in a circle *(letters are not supported)* | Unlink references | - | No |
 | `.` | `Full_Stop_Number_Glyph` | Number followed by a period. | - | - | No |
 | `(` | `Parenthesis_Number_Glyph` | Number between parenthesis | - | - | No |
