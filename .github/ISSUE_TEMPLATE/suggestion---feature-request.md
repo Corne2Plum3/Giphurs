@@ -1,9 +1,10 @@
 ---
-name: Suggestion
+name: Suggestion / Feature Request
 about: Suggest an idea for this project
 title: ''
-labels: type:suggestion
+labels: ''
 assignees: ''
+type: Suggestion
 
 ---
 
