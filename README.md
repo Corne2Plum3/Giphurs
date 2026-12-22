@@ -38,6 +38,8 @@ The font can be considered finished. However, if you have suggestions or found a
 
 Also I tried to [send this font to Google Fonts](https://github.com/google/fonts/issues/10887), but they declined because they had other priorities at the moment.
 
+Current planning for this project can be found here: https://github.com/users/Corne2Plum3/projects/10
+
 # Download
 
 Go in [releases](https://github.com/Corne2Plum3/Giphurs/releases) page and pick the latest version. The font is available in the following formats: `otf`, `ttf` and `woff2`.
