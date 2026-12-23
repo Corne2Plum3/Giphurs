@@ -71,7 +71,8 @@ All of the font building process is described inside the `build.py` script.
        ├──► [rename_loop]    ──► Rename weight 1000 fonts files
        │
        └──► [pyftfeatfreeze] ──► Spawns multiprocessing/sequential tasks to freeze 'smcp'
-                                 features into standalone Small Caps (SC) font variations
+       |                         features into standalone Small Caps (SC) font variations
+       └──► [fix_sc_names]   ──► Fix PostScript names for SC font files
        │
 [ 4. POST-PROCESSING STAGE ]
        │
@@ -160,8 +161,6 @@ It is best used with the `make ufo_composed_glyph` command from the `Makefile` i
 >  ```sh
 >  make ufo_composed_glyphs GLYPHS="i uni043A.sc"
 >  ```
-
-### Other tools
 
 * `ufo_copy_fea_blocks.py`: copy `feature` or `lookup` block from a `.fea` file to another defined by `common_features_list.txt` and `common_lookups_list.txt`.
 * `ufo_set_version.py`: change the version string inside a UFO file.
