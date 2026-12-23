@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shutil
 import time
+from fix_sc_names import fix_sc_names
 from ufo_copy_fea_blocks import copy_fea_blocks
 from ufo_use_typo_metrics import use_typo_metrics
 from verboselogs import VerboseLogger   # pyright: ignore[reportMissingTypeStubs]
@@ -263,14 +264,21 @@ def build_all_fonts(ufo_dir: Path) -> int:
 def build_sc_font(src_path: Path, dst_path: Path) -> int:
     '''
     Generates small caps version of the given font binary, using pyftfeatfreeze.
+    The family name is left untouched (Google Fonts compliance); only the
+    PostScript names are suffixed with "SC" afterwards by fix_sc_names().
     Args:
         src_path: input font file
         dst_file: output font file
     Return:
         int: exit code of pyftfeatfreeze
     '''
-    pyftfeatfreeze_command: str = f'pyftfeatfreeze -f "smcp" -S -U "SC" {src_path} {dst_path}'
-    return run_shell_command(pyftfeatfreeze_command, True, 'critical', PYFTFEATFREEZE_LOGS, False)
+    pyftfeatfreeze_command: str = f'pyftfeatfreeze -f "smcp" {src_path} {dst_path}'
+    exit_code: int = run_shell_command(pyftfeatfreeze_command, True, 'critical', PYFTFEATFREEZE_LOGS, False)
+    if exit_code == 0:
+        if fix_sc_names(dst_path) != 0:
+            logger.error(f'Failed to update the PostScript names of "{dst_path}".')
+            return 1
+    return exit_code
 
 def build_all_sc_fonts(font_dir: Path, font_subdir_types: dict[str, str], processes_count: int = 1) -> int:
     '''
