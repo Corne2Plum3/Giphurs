@@ -88,8 +88,6 @@ All of the font building process is described inside the `build.py` script.
 
 * `get_font_version.sh`: bash script returning the version of a font binary.
 * `index.html` : HTML page you can open manually linking to both proof and tests reports.
-* `proof.sh` : generates specimens of the font into `./output/proof` in HTML format using `differnator2` and open them in your web browser.
-* `tests.sh` : generates a QA report using `fontbakery` into `./output/fontbakery` and open the report in your web browser. Also update the badges at the beginning of the project's main README file.
 
 ## Testing
 
