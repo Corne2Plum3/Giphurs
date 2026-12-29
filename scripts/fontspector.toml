@@ -1,0 +1,11 @@
+# Custom configuration for fontspector tests (excluding small caps fonts)
+
+exclude_checks = [
+  # Weight 1000 "ExtraBlack" is not known by Google Fonts
+  "googlefonts/STAT/axisregistry",
+  "googlefonts/STAT/compulsory_axis_values",
+  # Progressions rates are linear
+  "mandatory_avar_table",
+  # Corne2Plum3 doesn't have an OS/2 VendorID and don't plan to add one
+  "googlefonts/vendor_id"
+]

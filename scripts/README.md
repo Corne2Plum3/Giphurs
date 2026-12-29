@@ -91,6 +91,10 @@ All of the font building process is described inside the `build.py` script.
 * `proof.sh` : generates specimens of the font into `./output/proof` in HTML format using `differnator2` and open them in your web browser.
 * `tests.sh` : generates a QA report using `fontbakery` into `./output/fontbakery` and open the report in your web browser. Also update the badges at the beginning of the project's main README file.
 
+## Testing
+
+The command for testing with `fontspector` is written in the `Makefile`, but uses `fontspector.toml` and `fontspector-sc.toml` for configuration.
+
 ## UFO tools
 
 ### Composed glyph generator
