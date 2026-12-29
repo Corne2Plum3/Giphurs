@@ -2,14 +2,12 @@
 '''
 Insert "SC" into the PostScript names of small caps (SC) font binaries.
 
-pyftfeatfreeze's renaming options (-S/-U/-R) also rewrite the family name
-(nameID 1/16), which breaks Google Fonts family name compliance ("GiphursSC"
-is CamelCased and contains an abbreviation). They also miss the per-instance
-name records referenced by fvar postScriptNameID, which makes fontspector's
-opentype/varfont/valid_default_instance_nameids check fail.
+pyftfeatfreeze's renaming options (-S/-U/-R) update nameIDs 1/4/6, but miss
+the per-instance name records referenced by fvar postScriptNameID, which makes
+fontspector's opentype/varfont/valid_default_instance_nameids check fail.
 
 This script leaves the family (1/16), subfamily (2/17) and full (4) names
-untouched and only updates:
+untouched and updates:
   - nameID 6 (PostScript name) and nameID 20
   - the name records referenced by fvar instances' postScriptNameID
 
@@ -47,12 +45,13 @@ def fix_sc_names(font_path: Path) -> int:
     try:
         name_table = font['name']
 
-        # Canonical family name, without spaces (same logic as pyftfeatfreeze).
+        # Canonical family name without spaces or trailing SC suffix
+        # (nameID 1 may already be "<Family> SC" if pyftfeatfreeze -S -U SC ran).
         family_record = name_table.getName(16, 3, 1) or name_table.getName(1, 3, 1)
         if family_record is None:
             logger.error(f'No family name found in "{font_path}"')
             return 1
-        family_no_space: str = family_record.toStr().replace(' ', '')
+        base_family: str = family_record.toStr().replace(' ', '').removesuffix(SC_SUFFIX)
 
         # Collect every nameID that holds a PostScript name:
         # nameID 6/20 themselves + the postScriptNameID of each fvar instance.
@@ -68,14 +67,14 @@ def fix_sc_names(font_path: Path) -> int:
             if record.nameID not in ps_name_ids:
                 continue
             old: str = record.toStr()
-            new: str = add_sc_suffix(old, family_no_space)
+            new: str = add_sc_suffix(old, base_family)
             if new != old:
                 record.string = new
                 changed += 1
 
         if changed == 0:
-            logger.error(f'No PostScript name updated in "{font_path}".')
-            return 1
+            logger.info(f'No PostScript name updated in "{font_path}".')
+            return 0
 
         font.save(font_path)
         logger.info(f'"{font_path}": {changed} PostScript name record(s) updated.')

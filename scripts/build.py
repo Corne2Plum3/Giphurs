@@ -272,7 +272,7 @@ def build_sc_font(src_path: Path, dst_path: Path) -> int:
     Return:
         int: exit code of pyftfeatfreeze
     '''
-    pyftfeatfreeze_command: str = f'pyftfeatfreeze -f "smcp" {src_path} {dst_path}'
+    pyftfeatfreeze_command: str = f'pyftfeatfreeze -f "smcp" -S -U "SC" {src_path} {dst_path}'
     exit_code: int = run_shell_command(pyftfeatfreeze_command, True, 'critical', PYFTFEATFREEZE_LOGS, False)
     if exit_code == 0:
         if fix_sc_names(dst_path) != 0:
@@ -487,6 +487,7 @@ rename_error_count_3a: int = rename_loop(
 if rename_error_count_3a > 0:
     logger.critical('Some font binaries are missing. Stopping now.')
     exit(1)
+
 # --- Small Caps
 sc_error_count: int = build_all_sc_fonts(font_dir=FONTS_DIR_PATH, font_subdir_types=FONTS_SUBDIRS_TYPES, processes_count=PROCESSES_COUNT)
 if sc_error_count > 0:
